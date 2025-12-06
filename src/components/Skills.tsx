@@ -1,29 +1,29 @@
-import { Code2, Palette, Database, Wrench } from 'lucide-react';
+import { Code2, Palette, Database, Wrench, Cloud } from 'lucide-react';
 
 const skillCategories = [
   {
     icon: Code2,
     title: 'Frontend',
     color: 'red',
-    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'JavaScript']
-  },
-  {
-    icon: Palette,
-    title: 'Design',
-    color: 'green',
-    skills: ['Figma', 'UI/UX Design', 'Responsive Design', 'Animation']
+    skills: ['HTML', 'CSS', 'Next.js', 'JavaScript']
   },
   {
     icon: Database,
     title: 'Backend',
+    color: 'green',
+    skills: ['Node.js', 'Express', 'MongoDB', 'FastAPI', 'MySQL']
+  },
+  {
+    icon: Cloud,
+    title: 'Cloud',
     color: 'yellow',
-    skills: ['Node.js', 'Express', 'MongoDB', 'REST API', 'PostgreSQL']
+    skills: ['AWS','GCP','Oracle']
   },
   {
     icon: Wrench,
     title: 'Tools',
     color: 'blue',
-    skills: ['Git', 'VS Code', 'npm/yarn', 'Webpack', 'Docker']
+    skills: ['Git', 'VS Code', 'GPT', 'Gemini']
   }
 ];
 

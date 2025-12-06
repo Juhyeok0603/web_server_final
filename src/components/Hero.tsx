@@ -15,21 +15,21 @@ export function Hero() {
       <div className="absolute top-40 right-20 w-20 h-20 rounded-full bg-green-600 opacity-20 blur-xl animate-pulse" style={{ animationDelay: '1s' }}></div>
       <div className="absolute bottom-40 left-20 w-12 h-12 rounded-full bg-yellow-400 opacity-20 blur-xl animate-pulse" style={{ animationDelay: '0.5s' }}></div>
       
-      <div className="text-center max-w-4xl">
+      <div className="text-center max-w-xl">
         <div className="flex items-center justify-center gap-2 mb-6">
-          <Sparkles className="text-yellow-400 animate-pulse" size={24} />
-          <span className="text-yellow-400 tracking-widest">PORTFOLIO</span>
-          <Sparkles className="text-yellow-400 animate-pulse" size={24} />
+          <Sparkles className="text-yellow-400 animate-pulse" size={55} />
+          <span className="text-yellow-400 tracking-widest text-5xl">PORTFOLIO</span>
+          <Sparkles className="text-yellow-400 animate-pulse" size={55} />
         </div>
         
         <h1 className="mb-6 bg-gradient-to-r from-red-400 via-yellow-200 to-green-400 bg-clip-text text-transparent">
-          안녕하세요,
+          안녕하세요.
           <br />
-          저는 개발자입니다
+          저는 윤주혁입니다.
         </h1>
         
         <p className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-          사용자 경험을 최우선으로 생각하며, 아름답고 효율적인 웹 애플리케이션을 만드는 것을 좋아합니다.
+          중부대학교 정보보호학전공 2학년이에요.
         </p>
         
         <div className="flex gap-4 justify-center flex-wrap">

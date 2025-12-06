@@ -4,6 +4,7 @@ import { Skills } from '@/components/Skills';
 import { Projects } from '@/components/Projects';
 import { Contact } from '@/components/Contact';
 import { SnowEffect } from '@/components/SnowEffect';
+import Team from '@/components/Team';
 
 export default function App() {
   return (
@@ -18,12 +19,13 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <Team />
         <Contact />
       </div>
       
       {/* Footer */}
       <footer className="relative z-10 py-6 text-center text-gray-400 border-t border-gray-800">
-        <p>&copy; 2025 Portfolio. Made with ❤️ during Christmas season</p>
+        <p>&copy; 2025 Web Server Portfolio~</p>
       </footer>
     </div>
   );

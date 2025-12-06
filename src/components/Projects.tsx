@@ -2,32 +2,45 @@
 
 import { ExternalLink, Github } from 'lucide-react';
 import { useState } from 'react';
+import Image from 'next/image';
 
 const projects = [
   {
-    title: 'E-Commerce Platform',
-    description: '사용자 친화적인 온라인 쇼핑몰',
-    tags: ['React', 'Node.js', 'MongoDB'],
-    color: 'red'
+    title: 'Web-CRUD',
+    description: '웹서버 보안프로그래밍-CRUD',
+    tags: ['Node.js', 'MongoDB','Vercel'],
+    color: 'red',
+    githubUrl: 'https://github.com/Juhyeok0603/crud', 
+    demoUrl: 'https://crud-six-ruby.vercel.app/',
+    demoImageUrl: '/img/crud.png'
   },
   {
-    title: 'Task Management',
-    description: '팀 협업 작업 관리 앱',
-    tags: ['Next.js', 'TypeScript'],
-    color: 'green'
+    title: 'Ably Mall',
+    description: '웹서버 보안프로그래밍-온라인 쇼핑몰',
+    tags: ['Next.js', 'MongoDB','Vercel'],
+    color: 'green',
+    githubUrl: 'https://github.com/Juhyeok0603/ably_mall', 
+    demoUrl: 'https://ably-mall-three.vercel.app/',
+    demoImageUrl: '/img/ably.png'
   },
   {
-    title: 'Weather Dashboard',
-    description: '실시간 날씨 정보 대시보드',
-    tags: ['React', 'API', 'Charts'],
-    color: 'yellow'
+    title: 'SECURITY_NEWS',
+    description: '웹서버 보안프로그래밍 팀 프로젝트',
+    tags: ['Next.js','Vercel'],
+    color: 'blue',
+    githubUrl: 'https://github.com/Juhyeok0603/web_server_team', 
+    demoUrl: 'https://webservermiddle.vercel.app/', // 보안뉴스 사이트로 바꿀 것.
+    demoImageUrl: '/img/team_news.png'
   },
   {
-    title: 'Social Media App',
-    description: '사진 공유 소셜 플랫폼',
-    tags: ['React Native', 'Firebase'],
-    color: 'blue'
-  }
+    title: 'GreTel',
+    description: '온라인 쇼핑몰',
+    tags: ['HTML', 'FastAPI', 'MySQL', 'Oracle Cloud'],
+    color: 'yellow',
+    githubUrl: 'https://github.com/Juhyeok0603/gretel', 
+    demoUrl: 'https://gret.site/',
+    demoImageUrl: '/img/gretel.png'
+  },
 ];
 
 const colorClasses = {
@@ -73,47 +86,66 @@ export function Projects() {
             const colors = colorClasses[project.color as keyof typeof colorClasses];
             
             return (
-              <div
-                key={index}
-                className={`bg-white/5 backdrop-blur-sm rounded-xl border ${colors.border} ${colors.hover} ${colors.shadow} hover:shadow-xl transition-all duration-300 overflow-hidden group`}
-              >
-                <div className="relative h-24 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 via-yellow-600/20 to-green-600/20"></div>
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-600 group-hover:scale-110 transition-transform duration-300">
-                    <Code2 size={50} className="opacity-20" />
-                  </div>
-                </div>
-                
-                <div className="p-4">
-                  <h3 className="mb-2 text-lg">{project.title}</h3>
-                  <p className="text-gray-300 text-sm mb-3">
-                    {project.description}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {project.tags.map((tag, tagIndex) => (
-                      <span
-                        key={tagIndex}
-                        className={`px-2.5 py-0.5 rounded-full text-xs ${colors.tag}`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  
-                  <div className="flex gap-2">
-                    <button className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 rounded-lg hover:bg-white/10 transition-colors text-xs">
-                      <Github size={14} />
-                      Code
-                    </button>
-                    <button className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 rounded-lg hover:bg-white/10 transition-colors text-xs">
-                      <ExternalLink size={14} />
-                      Demo
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
+  <div
+    key={index}
+    className={`bg-white/5 backdrop-blur-sm rounded-xl border ${colors.border} ${colors.hover} ${colors.shadow} hover:shadow-xl transition-all duration-300 overflow-hidden group relative`} // 💡 relative 추가
+  >
+    {/* ======================================================= */}
+    {/* 1. 이미지/배경 레이어: z-0 */}
+    <div className="relative h-24 bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden z-0"> 
+        <div className="absolute inset-0 bg-gradient-to-br from-red-600/20 via-yellow-600/20 to-green-600/20"></div>
+        
+        {project.demoImageUrl && (
+            <Image
+                src={project.demoImageUrl} 
+                alt={`${project.title} Preview`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className={`object-cover opacity-20 group-hover:scale-110 transition-transform duration-300`}
+            />
+        )}
+        
+        {/* 이미지가 없을 경우 대체 아이콘 유지 */}
+        {!project.demoImageUrl && (
+            <div className="absolute inset-0 flex items-center justify-center text-gray-600 group-hover:scale-110 transition-transform duration-300">
+                <Code2 size={50} className="opacity-20" />
+            </div>
+        )}
+    </div>
+    {/* ======================================================= */}
+    
+    {/* 2. 내용물 레이어: z-10 (이미지 위에 표시) */}
+    {/* 이 div 안에 카드 제목, 설명, 태그, 버튼을 모두 넣어야 합니다. */}
+    <div className="p-4 relative z-10">
+        <h3 className="mb-2 text-lg">{project.title}</h3>
+        <p className="text-gray-300 text-sm mb-3">
+            {project.description}
+        </p>
+        
+        <div className="flex flex-wrap gap-2 mb-3">
+            {project.tags.map((tag, tagIndex) => (
+                <span
+                    key={tagIndex}
+                    className={`px-2.5 py-0.5 rounded-full text-xs ${colors.tag}`}
+                >
+                    {tag}
+                </span>
+            ))}
+        </div>
+        
+        <div className="flex gap-2">
+            <a href={project.githubUrl} target='_blank' className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 rounded-lg hover:bg-white/10 transition-colors text-xs">
+                <Github size={14} />
+                Code
+            </a>
+            <a href={project.demoUrl} target='_blank' className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 rounded-lg hover:bg-white/10 transition-colors text-xs">
+                <ExternalLink size={14} />
+                Demo
+            </a>
+        </div>
+    </div>
+  </div> // <-- 카드 div 끝
+);
           })}
         </div>
       </div>

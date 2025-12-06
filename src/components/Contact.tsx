@@ -156,44 +156,50 @@ export function Contact() {
                 
                 <div className="grid lg:grid-cols-3 gap-6">
                     {/* Contact Info (기존 좌측 정보) */}
-                    <div className="space-y-4">
-                        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-red-500/50 transition-all duration-300">
-                            <div className="flex items-center gap-4">
-                                <div className="p-3 bg-red-600/20 rounded-lg">
-                                    <Mail className="text-red-400" size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="text-red-400 mb-1">Email</h3>
-                                    <p className="text-gray-300 text-sm">your.email@example.com</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-green-500/50 transition-all duration-300">
-                            <div className="flex items-center gap-4">
-                                <div className="p-3 bg-green-600/20 rounded-lg">
-                                    <Github className="text-green-400" size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="text-green-400 mb-1">Github</h3>
-                                    <p className="text-gray-300 text-sm">github.com/yourusername</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-yellow-500/50 transition-all duration-300">
-                            <div className="flex items-center gap-4">
-                                <div className="p-3 bg-yellow-600/20 rounded-lg">
-                                    <Linkedin className="text-yellow-400" size={20} />
-                                </div>
-                                <div>
-                                    <h3 className="text-yellow-400 mb-1">LinkedIn</h3>
-                                    <p className="text-gray-300 text-sm">linkedin.com/in/yourprofile</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
+<div className="space-y-4">
+    {/* Email Card (div: block 요소이므로 간격 문제 없음) */}
+    <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-red-500/50 transition-all duration-300">
+        <div className="flex items-center gap-4">
+            <div className="p-3 bg-red-600/20 rounded-lg">
+                <Mail className="text-red-400" size={20} />
+            </div>
+            <div>
+                <h3 className="text-red-400 mb-1">Email</h3>
+                <p className="text-gray-300 text-sm">juhyeok20603@gmail.com</p>
+            </div>
+        </div>
+    </div>
+    
+    {/* GitHub Card: <a> 태그에 block 클래스 추가하여 space-y-4가 적용되도록 수정 */}
+    <a href='https://github.com/Juhyeok0603' target='_blank' className='block'>
+        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-green-500/50 transition-all duration-300">
+            <div className="flex items-center gap-4">
+                <div className="p-3 bg-green-600/20 rounded-lg">
+                    <Github className="text-green-400" size={20} />
+                </div>
+                <div>
+                    <h3 className="text-green-400 mb-1">Github</h3>
+                    <p className="text-gray-300 text-sm">github.com/Juhyeok0603</p>
+                </div>
+            </div>
+        </div>
+    </a>
+    
+    {/* Instagram Card: <a> 태그에 block 클래스 추가하여 space-y-4가 적용되도록 수정 */}
+    <a href='https://www.instagram.com/y_ju_h1205/' target='_blank' className='block'>
+        <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-yellow-500/50 transition-all duration-300">
+            <div className="flex items-center gap-4">
+                <div className="p-3 bg-yellow-600/20 rounded-lg">
+                    <Linkedin className="text-yellow-400" size={20} /> {/* Instagram 대체 아이콘 */}
+                </div>
+                <div>
+                    <h3 className="text-yellow-400 mb-1">Instagram</h3>
+                    <p className="text-gray-300 text-sm">y_ju_h1205</p>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>
                     {/* Contact Form (방명록 남기기) */}
                     <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
                         <h3 className="text-xl font-bold text-yellow-400 mb-4 flex items-center gap-2">
