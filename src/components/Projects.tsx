@@ -29,7 +29,7 @@ const projects = [
     tags: ['Next.js','Vercel'],
     color: 'blue',
     githubUrl: 'https://github.com/Juhyeok0603/web_server_team', 
-    demoUrl: 'https://webservermiddle.vercel.app/', // 보안뉴스 사이트로 바꿀 것.
+    demoUrl: 'https://security-news-258137341860.asia-northeast1.run.app/', 
     demoImageUrl: '/img/team_news.png'
   },
   {

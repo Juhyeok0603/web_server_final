@@ -6,6 +6,7 @@ type TeamMember = {
     id: string;
     name: string;
     role: string;
+    school: string;
     description: string;
     // 🌟 링크 필드 추가
     githubUrl: string;
@@ -13,7 +14,7 @@ type TeamMember = {
 };
 
 // 팀원 카드 컴포넌트
-const TeamCard = ({ name, role, description, githubUrl, portfolioUrl }: TeamMember) => {
+const TeamCard = ({ name, role, school,description, githubUrl, portfolioUrl }: TeamMember) => {
     return (
         <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex flex-col space-y-3 hover:border-yellow-500/50 transition-all duration-300">
             
@@ -28,6 +29,7 @@ const TeamCard = ({ name, role, description, githubUrl, portfolioUrl }: TeamMemb
             
             {/* 설명 */}
             <p className="text-gray-300 text-sm break-words leading-relaxed">
+                학력 | {school} <br></br>
                 {description}
             </p>
 
@@ -72,7 +74,8 @@ const Team = () => {
             id: '1', 
             name: '김서진', 
             role: '멋쟁이사자처럼 13기', 
-            description: '프론트엔드 개발을 담당했으며, React/Next.js를 활용하여 사용자 친화적인 UI/UX 구현에 집중했습니다.',
+            school: '중부대학교 정보보호학전공 재학 中',
+            description: '힉번 | 92212764',
             githubUrl: 'https://github.com/Daru0613',
             portfolioUrl: 'https://webserver-final-portfolio.vercel.app/' 
         },
@@ -80,17 +83,19 @@ const Team = () => {
             id: '2', 
             name: '박한빈', 
             role: '멋쟁이사자처럼 13기', 
-            description: '확장 가능하고 안전한 API 구축을 담당했습니다. Node.js/Express와 MongoDB를 사용하여 서버 아키텍처를 설계했습니다.',
-            githubUrl: 'https://github.com/JaneSmith',
-            portfolioUrl: undefined
+            school: '중부대학교 정보보호학전공 재학 中',
+            description: '학번 | 92212867',
+            githubUrl: 'https://github.com/han122400',
+            portfolioUrl: 'https://2025-2-mypage.vercel.app/'
         },
         { 
             id: '3', 
             name: '이지훈', 
             role: '멋쟁이사자처럼 13기', 
-            description: '프로젝트의 전체적인 디자인 시스템과 사용자 흐름을 설계했습니다. 개발자와 디자인 간의 격차를 해소하는 데 기여했습니다.',
-            githubUrl: 'https://github.com/AliceJohnson',
-            portfolioUrl: 'https://alice.design.com' 
+            school: '중부대학교 정보보호학전공 재학 中',
+            description: '학번 | 92213031',
+            githubUrl: 'https://github.com/LEEJIHUN6844',
+            portfolioUrl: 'https://web-final-five-sigma.vercel.app/' 
         },
     ];
 
